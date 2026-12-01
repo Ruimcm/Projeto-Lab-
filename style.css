@@ -18,19 +18,11 @@ button{
     display: flex;
     justify-content: center;
     align-items: center;
-<<<<<<< HEAD
     border-radius: 60px;
     border: none;
     outline: none;
     font-size: 16px;
     opacity: .6;
-=======
-    border-radius: 40px;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    opacity: .8;
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
     transition: all .3s;
 
 }
@@ -58,13 +50,8 @@ a{
 header{
     width: 100%;
     display: flex;
-<<<<<<< HEAD
     background-color: rgba(0, 0, 0, 0.288);
     padding: 2%;
-=======
-    background-color: black;
-    padding: 4%;
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
     justify-content: space-between;
     align-items: center;
     position: fixed;
@@ -86,11 +73,7 @@ header{
 }
 
 .logo{
-<<<<<<< HEAD
     width: 40px;
-=======
-    width: 60px;
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
 }
 
 
@@ -102,21 +85,14 @@ section{
 }
 
 .secao1{
-<<<<<<< HEAD
     background-color: rgb(6, 8, 20);
     background-image: url("assets/Fundos/rede-hero.jpg");
-=======
-    background-image: url("assets/simao.png");
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
     background-size: cover;
     background-position: center;
     height: 100vh;
     justify-content: center;
     align-items: center;
-<<<<<<< HEAD
     background-repeat: no-repeat;
-=======
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
 
     h2{
         font-size: 13vw;
@@ -125,7 +101,6 @@ section{
 }
 
 .secao2{
-<<<<<<< HEAD
     background-color: rbg(5, 10, 18);
     align-items: center;
     background-image: url("assets/Fundos/rede-servicos.jpg");
@@ -133,11 +108,6 @@ section{
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-=======
-    align-items: center;
-    background-image: url("assets/nikocado\ avocado\ png.png");
-    position: relative;
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
 }
 
 .secao2:before{
@@ -172,7 +142,6 @@ section{
 }
 
 .Botaoprimario {
-<<<<<<< HEAD
     background-color: rgb(83, 214, 155);
     padding: 10px 16px 15px 16px;
 
@@ -182,19 +151,6 @@ section{
 .Botaosecundario{
     padding: 10px 16px 15px 16px;
     background-color: rgb(227, 86, 180);
-=======
-    background-color: aqua;
-    padding: 6px 6px 6px 20px;
-
-    img{
-        width: 20px;
-    }
-}
-
-.Botaosecundario{
-    padding: 16px;
-    background-color: blue;
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
 }
 
 .tituloSecao{
@@ -212,7 +168,6 @@ section{
 
 .card{
     width: 32%;
-<<<<<<< HEAD
     padding: 32px 50px;
 
     img{
@@ -227,14 +182,6 @@ section{
         font-size: 21px;
         font-weight: 500px;
         margin: 20px 50px 4px;
-=======
-    padding: 32px 20px;
-
-    h3{
-        font-size: 24px;
-        font-weight: 500px;
-        margin: 20px 0px 4px;
->>>>>>> 9cfcdef0aef7ea1904719dd48559fb687045c6d7
     }
 }
 
