@@ -101,7 +101,7 @@ section{
 }
 
 .secao2{
-    background-color: rbg(5, 10, 18);
+    background-color: rgb(5, 10, 18);
     align-items: center;
     background-image: url("assets/Fundos/rede-servicos.jpg");
     position: relative;
@@ -113,10 +113,12 @@ section{
 .secao2:before{
     content: "";
     width: 100%;
-    background: linear-gradient(#020113 20%, (2, 1, 19, 0.84)13);
+    height: 100%;
+    background: linear-gradient(rgba(2, 1, 19, 1) 0%, rgba(2, 1, 19, 0.84) 18%, rgba(2, 1, 19, 0.35) 100%);
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 1;
 }
 
 .conteudoPrincipal{
@@ -211,4 +213,163 @@ section{
 
 .tituloSecao, .divCards{
     z-index: 2;
+}
+
+/* Layout responsivo */
+@media (max-width: 900px) {
+    header {
+        padding: 12px 16px;
+    }
+
+    header ul {
+        gap: 10px;
+        padding: 10px 12px;
+    }
+
+    header a {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 64px 24px 40px;
+    }
+
+    .secao1 {
+        min-height: 100svh;
+        height: auto;
+    }
+
+    .conteudoPrincipal h1 {
+        font-size: clamp(28px, 7vw, 40px);
+    }
+
+    .tituloSecao {
+        font-size: clamp(38px, 10vw, 60px);
+        text-align: center;
+    }
+
+    .divCards {
+        width: 100%;
+        gap: 16px;
+        margin: 32px 0 80px;
+    }
+
+    .card {
+        width: calc((100% - 16px) / 2);
+        padding: 16px;
+    }
+
+    .card h3 {
+        margin: 14px 8px 4px;
+        text-align: center;
+        font-size: clamp(16px, 4vw, 21px);
+    }
+
+    .divImagens {
+        width: 100%;
+    }
+
+    .divImagens img {
+        width: calc((100% - 12px) / 2);
+    }
+}
+
+@media (max-width: 560px) {
+    header {
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+    }
+
+    header nav {
+        max-width: calc(100% - 42px);
+        overflow-x: auto;
+    }
+
+    header ul {
+        gap: 4px;
+        padding: 6px;
+        border-radius: 10px;
+        width: max-content;
+    }
+
+    header li {
+        flex-shrink: 0;
+    }
+
+    header a {
+        display: block;
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .secao1 h2 {
+        font-size: clamp(54px, 20vw, 92px);
+        line-height: 1;
+    }
+
+    .conteudoPrincipal {
+        padding: 24px 0;
+    }
+
+    .conteudoPrincipal h1 {
+        max-width: 320px;
+        font-size: 28px;
+    }
+
+    .conteudoPrincipal p {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .divBotoes {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .divCards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 360px;
+        justify-self: center;
+    }
+
+    .card img {
+        max-height: 220px;
+        object-fit: cover;
+    }
+
+    .divImagens {
+        gap: 8px;
+    }
+
+    .divImagens img {
+        width: calc((100% - 8px) / 2);
+    }
+}
+
+@media (max-width: 360px) {
+    header a {
+        font-size: 11px;
+        padding: 7px 5px;
+    }
+
+    .conteudoPrincipal h1 {
+        font-size: 24px;
+    }
 }

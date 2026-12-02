@@ -1,5 +1,3 @@
-
-
 // é um objeto pronto javascript
 
 // todo objeto tem métodos
@@ -29,4 +27,12 @@ console.log(document.querySelector("img.ativo").classList)
 
 Botaoprimario.onclick = function entrar(){
     document.querySelector("img.ativo").classList.remove("ativo")
+}
+
+const botaoPrimario = document.querySelector(".Botaoprimario");
+
+if (botaoPrimario) {
+    botaoPrimario.addEventListener("click", () => {
+        document.querySelector("#servicos")?.scrollIntoView({ behavior: "smooth" });
+    });
 }
