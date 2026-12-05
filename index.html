@@ -1,136 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>GameLens</title>
-        <link rel="stylesheet" href="style.css">
-        <script src="script.js" defer></script>
-    </head>
-    <body>
-        <header>
-        <img class="logo" src="assets/logo.png">
-        <nav>
-            <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#servicos">Géneros</a></li>
-            <li><a href="#simao">Histórico</a></li>
-            </ul>
-        </nav>
-        </header>
-        
-        <!-- Secção 1 -->
-        <section class="secao1" id="inicio">  
-            <h2>GameLens</h2>
-            <div class="conteudoPrincipal">
-                <h1>Ferramenta web feito pelo grupo 3</h1>
-                <p>Classificação de Géneros de Jogos</p>
-                <div class="divBotoes">
-                    <button class="Botaoprimario">let's get started</button>
-                    
-                </div>
-            </div>
-        </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameLens</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="arvore.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <!--Divisão do Login-->
+    <div
+      id="login"
+      class="login-fundo"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-titulo"
+      hidden
+    >
+      <form id="form-login" class="login-caixa" novalidate>
+        <h2 id="login-titulo">Entrar no GameLens</h2>
+        <p>Insera o seu nome. Guardarmos os teus resultados.</p>
 
-        <!-- Secção 2 -->
-         <section class="secao2" id="servicos">
-            <h2 class="tituloSecao">Géneros</h2>
-            <div class="divCards">
-                <div class="card branco">
-                    <img src="assets/generos/01-tiro.jpg">
-                    <h3> FPS / TPS</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/02-shoot-em-up.jpg">
-                    <h3>Bullet Hell</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/03-luta.jpg">
-                    <h3>Luta Fighting</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/04-hack-and-slash.jpg">
-                    <h3>Hack & Slash</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/05-action-rpg.jpg">
-                    <h3>Action RPG</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/06-rpg-turnos.jpg">
-                    <h3>RPG por turnos</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/07-survival-horror.jpg">
-                    <h3>Survival Horror</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/08-aventura-narrativa.jpg">
-                    <h3>Aventura Narrativa</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/09-construcao-gestao.jpg">
-                    <h3>Construção e Gestão</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/10-simulacao-vida.jpg">
-                    <h3>Simulação de vida</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/11-card-game.jpg">
-                    <h3>Card Game</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/12-estrategia.jpg">
-                    <h3>Estratégio militar</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/13-corrida.jpg">
-                    <h3>Corrida</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/14-desportos.jpg">
-                    <h3>Desportos</h3>
-                    
-                </div>
-                <div class="card branco">
-                    <img src="assets/generos/15-ritmo.jpg">
-                    <h3>Ritmo</h3>
-                    
-                </div>
-                <div class="card">
-                    <img src="assets/generos/16-puzzle.jpg">
-                    <h3>Puzzle</h3>
-                    
-                </div>
-            </div>
+        <label for="login-nome">Nome</label>
+        <input
+          id="login-nome"
+          type="text"
+          maxlength="40"
+          autocomplete="name"
+          placeholder="O teu nome"
+        />
 
-            <!--Secção TRABALHOS-->
-            <h2 class="tituloSecao" id="simao">Histórico</h2>
-            <p>Cocorococo</p>
-            <div class="divImagens">
-                <img src="">
-                <img src="">
-                <img src="">
-                <img src="">
-                <img src="">
-                <img src="">
-                <img src="">
-                <img src="">
-            </div>
-         </section>
-    </body>
+        <label for="login-alcunha">Alcunha (opcional)</label>
+        <input
+          id="login-alcunha"
+          type="text"
+          maxlength="20"
+          autocomplete="nickname"
+          placeholder="A tua alcunha"
+        />
+
+        <p id="login-erro" role="alert" hidden></p>
+        <button type="submit" class="Botaoprimario">Entrar</button>
+      </form>
+    </div>
+
+    <div
+      id="intro"
+      class="login-fundo"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intro-titulo"
+      hidden
+    >
+      <div class="login-caixa">
+        <h2 id="intro-titulo">Como funciona</h2>
+        <p>O GameLens ajuda-te a descobrir o género de um videojogo.</p>
+        <ol>
+          <li>Pensa num jogo (ou lê a descrição que te mostramos).</li>
+          <li>Responde Sim ou Não a cada pergunta.</li>
+          <li>No fim dizemos-te o género e guardamos o resultado.</li>
+        </ol>
+        <button id="btn-intro-comecar" class="Botaoprimario" type="button">
+          Começar
+        </button>
+      </div>
+    </div>
+
+    <!-- Perguntas  -->
+    <div
+      id="perguntas"
+      class="login-fundo"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pergunta-texto"
+      hidden
+    >
+      <div class="login-caixa">
+        <p id="pergunta-progresso"></p>
+        <h2 id="pergunta-texto"></h2>
+        <p id="pergunta-dica"></p>
+        <div class="pergunta-botoes">
+          <button id="btn-sim" class="Botaoprimario" type="button">Sim</button>
+          <button id="btn-nao" class="Botaosecundario" type="button">
+            Não
+          </button>
+        </div>
+        <button id="btn-voltar" class="botao-texto" type="button">
+          Voltar
+        </button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div
+      id="resultado"
+      class="login-fundo"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resultado-genero"
+      hidden
+    >
+      <div class="login-caixa">
+        <p>O género é</p>
+        <h2 id="resultado-genero"></h2>
+        <p id="resultado-descricao"></p>
+        <p id="resultado-exemplos"></p>
+        <button id="btn-de-novo" class="Botaoprimario" type="button">
+          Jogar de novo
+        </button>
+        <button id="btn-fechar" class="botao-texto" type="button">
+          Fechar
+        </button>
+      </div>
+    </div>
+
+    <header>
+      <img class="logo" src="assets/logo.png" />
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicos">Géneros</a></li>
+          <li><a href="#simao">Histórico</a></li>
+          <li id="saudacao" hidden></li>
+          <li id="item-sair" hidden><a href="#" id="btn-sair">Sair</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Secção 1 -->
+    <section class="secao1" id="inicio">
+      <h2>GameLens</h2>
+      <div class="conteudoPrincipal">
+        <h1>Ferramenta web feito pelo grupo 3</h1>
+        <p>Classificação de Géneros de Jogos</p>
+        <div class="divBotoes">
+          <button id="btn-comecar" class="Botaoprimario">
+            let's get started
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secção 2 -->
+    <section class="secao2" id="servicos">
+      <h2 class="tituloSecao">Géneros</h2>
+      <div class="divCards">
+        <div class="card branco">
+          <img src="assets/generos/01-tiro.jpg" />
+          <h3>FPS / TPS</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/02-shoot-em-up.jpg" />
+          <h3>Bullet Hell</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/03-luta.jpg" />
+          <h3>Luta Fighting</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/04-hack-and-slash.jpg" />
+          <h3>Hack & Slash</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/05-action-rpg.jpg" />
+          <h3>Action RPG</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/06-rpg-turnos.jpg" />
+          <h3>RPG por turnos</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/07-survival-horror.jpg" />
+          <h3>Survival Horror</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/08-aventura-narrativa.jpg" />
+          <h3>Aventura Narrativa</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/09-construcao-gestao.jpg" />
+          <h3>Construção e Gestão</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/10-simulacao-vida.jpg" />
+          <h3>Simulação de vida</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/11-card-game.jpg" />
+          <h3>Card Game</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/12-estrategia.jpg" />
+          <h3>Estratégio militar</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/13-corrida.jpg" />
+          <h3>Corrida</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/14-desportos.jpg" />
+          <h3>Desportos</h3>
+        </div>
+        <div class="card branco">
+          <img src="assets/generos/15-ritmo.jpg" />
+          <h3>Ritmo</h3>
+        </div>
+        <div class="card">
+          <img src="assets/generos/16-puzzle.jpg" />
+          <h3>Puzzle</h3>
+        </div>
+      </div>
+
+      <!--Secção TRABALHOS-->
+      <h2 class="tituloSecao" id="simao">Histórico</h2>
+      <p>Historico de acesso aos rankings anteriores</p>
+      <div class="historico">
+        <p id="historico-vazio">Ainda não classificaste nenhum jogo.</p>
+        <ul id="historico-lista"></ul>
+        <button
+          id="btn-limpar-historico"
+          class="Botaosecundario"
+          type="button"
+          hidden
+        >
+          Limpar histórico
+        </button>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+      <ul class="rodape-nomes">
+        <li>Rui Pereira</li>
+        <li>Tiago Silva</li>
+        <li>Caio Souza</li>
+        <li>Rafael Louro</li>
+        <li>Tiago Cavalheiro</li>
+      </ul>
+      <p class="rodape-copy">
+        © 2026 GameLens. Projeto do Grupo 3, Laboratórios de Informática.
+      </p>
+    </footer>
+  </body>
 </html>
