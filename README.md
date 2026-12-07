@@ -1,22 +1,27 @@
-# Chave dicotónica - LAB
+# GameLens - Chave Dicotómica de Géneros de Videojogos
 
-Ferramente web que ajuda a identificar o género de um videiojogo com uma chava dicotómica.
+Aplicação web desenvolvida pelo Grupo 3 para identificar géneros de videojogos através de uma chave dicotómica binária.
 
-Projeto de Laboratório de Informática, Licenciatura em Engenharia Informática Aplicada, ESTGA-UA.
+## Como abrir e testar
 
-O ulilizador vê a descrição de um cenário de jogabilidade ( sem o nome nem o género ), responde a pergunas de __*sim*__ o _**não**_ e a chave leva-o a um dos 16 géneros. No fim da sessão vê estatísticas e pode exportar os resultados.
+- **Abrir diretamente**: abre `index.html` no navegador.
+- **Servidor local (opcional)**:
+  ```bash
+  python3 -m http.server 8000
+  ```
+  Depois abre `http://localhost:8000` no navegador.
+- **Correr os testes automáticos** (Node.js, sem dependências):
+  ```bash
+  node tests/testes.js
+  ```
 
-## Como usar
-* **Sem instalar nada**: abre ```index.html``` no navegador.
-* **Em desenvolvimento**: ```npm start``` e abre <https://.....>
-* **Testes**: ```npm test``` (Node 20 ou superior, sem dependências).
-* ........
+## Estrutura do projeto
 
-
-### Construir uma ferramente web para classificar géneros de videojogos e mostrar o seu resultado
-
-
-
-
-
-
+- `index.html`, `style.css`, `script.js`: página inicial com os 16 géneros (4 famílias), retomar partida a meio, ranking acumulado por pontos, histórico clicável com importação/exportação em PDF, JSON e CSV, e créditos.
+- `quiz.html`, `quiz.css`, `quiz.js`: ecrã da chave dicotómica (jogo misterioso, contador de pontos em jogo, perguntas variadas de Sim/Não, dica opcional por pergunta com confirmação e penalização de 30 pontos, lista de géneros restantes, recuar/reiniciar, resumo com gráfico por família, tabela de observações, registo no placar estilo arcade e exportação).
+- `dados.json`: dados da aplicação separados do código (4 famílias, 16 géneros, 16 cenários e árvore dicotómica).
+- `dados-padrao.js`: cópia automática de `dados.json` usada como alternativa ao abrir `index.html` diretamente sem servidor.
+- `logica.js`: regras puras sem HTML (validação, baralhar cenários, percorrer/recuar na árvore e estatísticas).
+- `ajuda.js`: janela de ajuda ("?") presente na página inicial e no jogo.
+- `assets/`: logótipo, fundo principal e imagens dos 16 géneros.
+- `tests/testes.js`: 9 testes automáticos para a lógica de classificação, validação e estatísticas.
