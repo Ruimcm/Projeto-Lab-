@@ -140,6 +140,7 @@ select {
 
 /* --- Cartao do jogo misterioso (cenario) --- */
 .scenario-card {
+  min-height: 230px;
   padding: 22px 24px;
   border-radius: 16px;
   border: 1px solid #1e293b;
@@ -196,6 +197,7 @@ select {
 
 /* --- Painel de generos ainda possiveis (16 -> 8 -> 4 -> 2) --- */
 .candidates-bar {
+  min-height: 200px;
   padding: 14px 18px;
   border-radius: 12px;
   border: 1px solid #1e293b;
@@ -254,6 +256,7 @@ select {
 }
 
 .question-card h1 {
+  min-height: calc(3 * 1.3em);
   font-size: clamp(22px, 3vw, 28px);
   line-height: 1.3;
   color: #f8fafc;
@@ -482,7 +485,7 @@ select {
 }
 
 .restart-button {
-  padding: 13px 22px;
+  padding: 13px 340px;
   border: none;
   border-radius: 10px;
   background: #22c55e;
@@ -855,3 +858,4 @@ select {
     grid-template-columns: minmax(120px, 1fr) 1.2fr 42px;
   }
 }
+
